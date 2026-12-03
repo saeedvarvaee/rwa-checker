@@ -1,0 +1,16 @@
+{
+  "name": "rwa-checker",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Open-source, local-first RWA tokenization readiness self-assessment",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check": "node scripts/check.js",
+    "verify": "npm run check && npm test",
+    "serve": "python3 -m http.server 8000 --bind 127.0.0.1"
+  }
+}

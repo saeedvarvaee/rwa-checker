@@ -1,0 +1,406 @@
+{
+  "schemaVersion": "1.1.0",
+  "methodologyVersion": "1.1.0",
+  "title": "RWA Checker readiness assessment",
+  "description": "Shared questions and provisional dimension weights for an educational first-pass screening.",
+  "dimensions": [
+    {
+      "id": "asset",
+      "name": "Asset definition & title",
+      "weight": 20,
+      "questions": [
+        {
+          "id": "title",
+          "dimensionId": "asset",
+          "text": "Is the asset clearly identified and uniquely described?",
+          "help": "A precise asset description, identifier and boundary are documented.",
+          "weight": 1,
+          "evidence": [
+            "Asset register",
+            "Title or asset identifiers"
+          ],
+          "action": "Create an asset register with unique identifiers, scope, location and boundaries.",
+          "riskCategory": "asset"
+        },
+        {
+          "id": "ownership",
+          "dimensionId": "asset",
+          "text": "Is legal ownership or the relevant enforceable right evidenced?",
+          "help": "Examples include title records, executed agreements or authoritative registers.",
+          "weight": 1,
+          "evidence": [
+            "Official title or ownership record",
+            "Executed rights agreement"
+          ],
+          "action": "Obtain independent evidence of title, ownership or enforceable rights, and review competing claims.",
+          "riskCategory": "asset",
+          "criticalRisk": {
+            "severity": "critical",
+            "title": "Ownership or enforceable rights unresolved",
+            "why": "The project may not have the legal right to transfer, encumber or represent the underlying asset.",
+            "action": "Pause structuring until qualified counsel has reviewed authoritative ownership evidence.",
+            "when": [
+              "no",
+              "partial",
+              "unknown"
+            ]
+          }
+        },
+        {
+          "id": "encumbrances",
+          "dimensionId": "asset",
+          "text": "Have liens, security interests, restrictions and competing claims been reviewed?",
+          "help": "A documented search or legal review is stronger than an informal statement.",
+          "weight": 1,
+          "evidence": [
+            "Registry search",
+            "Legal due-diligence report"
+          ],
+          "action": "Commission a documented review of liens, security interests, restrictions and competing claims.",
+          "riskCategory": "asset"
+        }
+      ]
+    },
+    {
+      "id": "legal",
+      "name": "Legal & regulatory structure",
+      "weight": 20,
+      "questions": [
+        {
+          "id": "classification",
+          "dimensionId": "legal",
+          "text": "Has the legal nature of the proposed token and its rights been analysed?",
+          "help": "Token labels do not determine legal classification.",
+          "weight": 1,
+          "evidence": [
+            "Legal opinion",
+            "Draft token terms"
+          ],
+          "action": "Obtain jurisdiction-specific legal analysis of token rights, instrument classification and offering restrictions.",
+          "riskCategory": "legal",
+          "criticalRisk": {
+            "severity": "high",
+            "title": "Token classification incomplete",
+            "why": "Incorrect or incomplete characterization can invalidate an offering or trigger unaddressed regulatory obligations.",
+            "action": "Obtain qualified legal analysis for each relevant jurisdiction.",
+            "when": [
+              "no",
+              "partial",
+              "unknown"
+            ]
+          }
+        },
+        {
+          "id": "jurisdiction",
+          "dimensionId": "legal",
+          "text": "Have relevant jurisdictions and applicable regulatory regimes been mapped?",
+          "help": "Consider issuer, asset, intermediary, investor and offering jurisdictions.",
+          "weight": 1,
+          "evidence": [
+            "Jurisdiction map",
+            "Regulatory analysis"
+          ],
+          "action": "Map all relevant jurisdictions and confirm regulatory perimeter with qualified counsel.",
+          "riskCategory": "legal"
+        },
+        {
+          "id": "transfer",
+          "dimensionId": "legal",
+          "text": "Are transfer restrictions, investor eligibility and enforceability addressed?",
+          "help": "A smart contract cannot itself establish legal enforceability.",
+          "weight": 1,
+          "evidence": [
+            "Offering / transfer documents",
+            "Investor eligibility policy"
+          ],
+          "action": "Document investor eligibility, transfer restrictions, enforceability and transfer-agent responsibilities.",
+          "riskCategory": "legal"
+        }
+      ]
+    },
+    {
+      "id": "financial",
+      "name": "Financial viability",
+      "weight": 15,
+      "questions": [
+        {
+          "id": "cashflows",
+          "dimensionId": "financial",
+          "text": "Are the asset's cash flows or economic benefits documented and supportable?",
+          "help": "Use source records, contracts and reconciled financial information.",
+          "weight": 1,
+          "evidence": [
+            "Audited financial statements",
+            "Contracts and reconciliations"
+          ],
+          "action": "Reconcile source records and substantiate the asset's cash flows or economic benefits.",
+          "riskCategory": "financial"
+        },
+        {
+          "id": "valuation",
+          "dimensionId": "financial",
+          "text": "Is there a defensible valuation methodology and independent evidence where appropriate?",
+          "help": "Record valuation date, assumptions, conflicts and sensitivity.",
+          "weight": 1,
+          "evidence": [
+            "Valuation policy",
+            "Independent valuation report"
+          ],
+          "action": "Define a defensible valuation policy, evidence standard, valuation date and independent review process.",
+          "riskCategory": "financial"
+        },
+        {
+          "id": "economics",
+          "dimensionId": "financial",
+          "text": "Are issuance, servicing, custody, compliance and lifecycle costs modelled?",
+          "help": "Include ongoing costs, not only initial deployment.",
+          "weight": 1,
+          "evidence": [
+            "Lifecycle cost model",
+            "Operating budget"
+          ],
+          "action": "Build a lifecycle cost model covering issuance, compliance, servicing, custody, technology and exit.",
+          "riskCategory": "financial"
+        }
+      ]
+    },
+    {
+      "id": "operations",
+      "name": "Custody & operations",
+      "weight": 15,
+      "questions": [
+        {
+          "id": "custody",
+          "dimensionId": "operations",
+          "text": "Is the asset held or controlled under a documented custody/administration arrangement?",
+          "help": "Identify responsible parties, controls and evidence.",
+          "weight": 1,
+          "evidence": [
+            "Custody agreement",
+            "Control procedures"
+          ],
+          "action": "Define custody, control, segregation, insurance and evidence arrangements with accountable parties.",
+          "riskCategory": "operations",
+          "criticalRisk": {
+            "severity": "high",
+            "title": "Custody or control arrangement incomplete",
+            "why": "Unclear control may expose the asset to loss, misuse, commingling or an inability to meet token-related obligations.",
+            "action": "Define and independently review custody, control and segregation arrangements.",
+            "when": [
+              "no",
+              "partial",
+              "unknown"
+            ]
+          }
+        },
+        {
+          "id": "servicing",
+          "dimensionId": "operations",
+          "text": "Are servicing, income collection, reconciliation and reporting processes defined?",
+          "help": "Include exceptions, business continuity and oversight.",
+          "weight": 1,
+          "evidence": [
+            "Servicing agreement",
+            "Operating procedures"
+          ],
+          "action": "Document servicing, collections, reconciliation, reporting, exception handling and continuity procedures.",
+          "riskCategory": "operations"
+        },
+        {
+          "id": "redemption",
+          "dimensionId": "operations",
+          "text": "Are redemption, transfer, default and dispute processes specified?",
+          "help": "Avoid promising liquidity or redemption without enforceable mechanisms.",
+          "weight": 1,
+          "evidence": [
+            "Redemption / transfer terms",
+            "Default and dispute procedures"
+          ],
+          "action": "Specify legally enforceable redemption, transfer, default and dispute processes without assuming liquidity.",
+          "riskCategory": "operations"
+        }
+      ]
+    },
+    {
+      "id": "technology",
+      "name": "Technology & cybersecurity",
+      "weight": 10,
+      "questions": [
+        {
+          "id": "platform",
+          "dimensionId": "technology",
+          "text": "Has a platform and token standard been selected against documented requirements?",
+          "help": "Selection should follow requirements, not precede them.",
+          "weight": 1,
+          "evidence": [
+            "Technical requirements",
+            "Architecture decision record"
+          ],
+          "action": "Write platform requirements and compare technology options against security, interoperability and governance needs.",
+          "riskCategory": "technology"
+        },
+        {
+          "id": "security",
+          "dimensionId": "technology",
+          "text": "Are smart-contract, key-management and infrastructure security controls defined?",
+          "help": "Independent review and threat modelling may be required.",
+          "weight": 1,
+          "evidence": [
+            "Threat model",
+            "Security policy / audit"
+          ],
+          "action": "Create a threat model and security-control plan covering contracts, keys, infrastructure and incident response.",
+          "riskCategory": "technology",
+          "criticalRisk": {
+            "severity": "high",
+            "title": "Technology security controls incomplete",
+            "why": "Uncontrolled privileged access, key compromise or contract defects may compromise token records or assets.",
+            "action": "Complete a threat model and implement independently reviewed key, contract and infrastructure controls.",
+            "when": [
+              "no",
+              "partial",
+              "unknown"
+            ]
+          }
+        },
+        {
+          "id": "integration",
+          "dimensionId": "technology",
+          "text": "Are identity, compliance, data, custody and ledger integrations designed?",
+          "help": "Document interfaces, dependencies and failure handling.",
+          "weight": 1,
+          "evidence": [
+            "Integration architecture",
+            "Interface specifications"
+          ],
+          "action": "Specify identity, compliance, custody, data and ledger interfaces, including failure modes.",
+          "riskCategory": "technology"
+        }
+      ]
+    },
+    {
+      "id": "market",
+      "name": "Market & distribution",
+      "weight": 10,
+      "questions": [
+        {
+          "id": "demand",
+          "dimensionId": "market",
+          "text": "Is there evidence of demand from a defined investor segment?",
+          "help": "Evidence may include documented interviews or non-binding indications.",
+          "weight": 1,
+          "evidence": [
+            "Investor research",
+            "Documented interviews"
+          ],
+          "action": "Validate demand with a defined investor segment and documented, non-promissory evidence.",
+          "riskCategory": "market"
+        },
+        {
+          "id": "distribution",
+          "dimensionId": "market",
+          "text": "Are distribution channels and intermediary responsibilities identified?",
+          "help": "Assess licensing and cross-border restrictions.",
+          "weight": 1,
+          "evidence": [
+            "Distribution plan",
+            "Intermediary agreements"
+          ],
+          "action": "Identify distribution channels and assess intermediary responsibilities and licensing dependencies.",
+          "riskCategory": "market"
+        },
+        {
+          "id": "liquidity",
+          "dimensionId": "market",
+          "text": "Are secondary transfer expectations realistic and supported by a market design?",
+          "help": "Tokenization does not create liquidity by itself.",
+          "weight": 1,
+          "evidence": [
+            "Market analysis",
+            "Transfer-market design"
+          ],
+          "action": "Model realistic transfer and liquidity constraints; do not infer liquidity from tokenization.",
+          "riskCategory": "market"
+        }
+      ]
+    },
+    {
+      "id": "governance",
+      "name": "Governance & transparency",
+      "weight": 10,
+      "questions": [
+        {
+          "id": "roles",
+          "dimensionId": "governance",
+          "text": "Are issuer, asset owner, operator, custodian and service-provider roles assigned?",
+          "help": "Responsibilities should be explicit and contractually supported.",
+          "weight": 1,
+          "evidence": [
+            "RACI / responsibility matrix",
+            "Service agreements"
+          ],
+          "action": "Assign accountable legal entities and contractual responsibilities across the operating model.",
+          "riskCategory": "governance"
+        },
+        {
+          "id": "disclosure",
+          "dimensionId": "governance",
+          "text": "Are disclosures, investor reporting and material-event processes defined?",
+          "help": "Include data quality, update frequency and accountable owners.",
+          "weight": 1,
+          "evidence": [
+            "Disclosure policy",
+            "Investor reporting template"
+          ],
+          "action": "Create a disclosure and investor-reporting schedule with data owners and material-event procedures.",
+          "riskCategory": "governance"
+        },
+        {
+          "id": "assurance",
+          "dimensionId": "governance",
+          "text": "Is there an independent assurance, audit or verification plan proportionate to risk?",
+          "help": "Specify scope, provider independence and evidence access.",
+          "weight": 1,
+          "evidence": [
+            "Assurance plan",
+            "Audit / review scope"
+          ],
+          "action": "Define an independent assurance plan, evidence scope, provider independence and remediation process.",
+          "riskCategory": "governance"
+        }
+      ]
+    }
+  ],
+  "tiers": [
+    {
+      "min": 0,
+      "max": 39,
+      "label": "Low readiness",
+      "description": "Material foundational work remains before a credible tokenization design can be evaluated."
+    },
+    {
+      "min": 40,
+      "max": 59,
+      "label": "Early development",
+      "description": "Some building blocks exist, but important dependencies remain unresolved."
+    },
+    {
+      "min": 60,
+      "max": 74,
+      "label": "Developing readiness",
+      "description": "The project has a more developed foundation, but targeted validation and remediation are needed."
+    },
+    {
+      "min": 75,
+      "max": 89,
+      "label": "Advanced readiness",
+      "description": "The self-reported preparation appears more developed, but material validation may still be required."
+    },
+    {
+      "min": 90,
+      "max": 100,
+      "label": "High assessed readiness",
+      "description": "The self-reported answers indicate a comparatively mature preparation stage; this is not approval or certification."
+    }
+  ]
+}

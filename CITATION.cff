@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use RWA Checker in research or professional work, please cite this project."
+title: "RWA Checker: An Open-Source Tokenization Readiness Assessment"
+type: software
+authors:
+  - family-names: Varvaee
+    given-names: Saeed
+    affiliation: Independent project maintainer
+repository-code: "https://github.com/saeedvarvaee/rwa-checker"
+license: MIT
+version: 1.1.0
+date-released: 2026-12-03
+abstract: >-
+  A local-first educational assessment framework for structuring an initial
+  review of legal, financial, operational, technology, market and governance
+  readiness considerations for real-world asset tokenization.

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "private-credit",
+  "name": "Private credit",
+  "description": "Loans and private debt exposures. Confirm enforceable claims, borrower information, collateral, servicing, defaults, collections and investor disclosures.",
+  "focus": [
+    "ownership",
+    "cashflows",
+    "servicing",
+    "disclosure"
+  ],
+  "questions": [
+    {
+      "id": "pc_origination",
+      "dimensionId": "governance",
+      "text": "Is the loan-origination process documented with consistent underwriting standards?",
+      "help": "Record eligibility, approval authority, exceptions and source-data controls.",
+      "weight": 1,
+      "evidence": [
+        "Credit policy",
+        "Origination files"
+      ],
+      "action": "Document underwriting policies, approval controls, exception handling and audit trails.",
+      "riskCategory": "governance"
+    },
+    {
+      "id": "pc_borrower",
+      "dimensionId": "financial",
+      "text": "Is current borrower identity, financial condition and repayment capacity evidenced?",
+      "help": "Use current borrower information and identify data limitations.",
+      "weight": 1,
+      "evidence": [
+        "Borrower financials",
+        "KYC / identity records"
+      ],
+      "action": "Obtain current borrower information and independently assess repayment capacity and concentration.",
+      "riskCategory": "financial"
+    },
+    {
+      "id": "pc_collateral",
+      "dimensionId": "asset",
+      "text": "Is collateral existence, value, priority and enforceability evidenced where applicable?",
+      "help": "Confirm perfection, valuation date, ranking, insurance and enforcement costs.",
+      "weight": 1,
+      "evidence": [
+        "Collateral register",
+        "Security / valuation records"
+      ],
+      "action": "Verify collateral, security perfection, priority and recoverability with qualified specialists.",
+      "riskCategory": "asset"
+    },
+    {
+      "id": "pc_default_recovery",
+      "dimensionId": "operations",
+      "text": "Are default, workout, enforcement and recovery processes defined?",
+      "help": "Consider triggers, timelines, costs, authority and jurisdictional constraints.",
+      "weight": 1,
+      "evidence": [
+        "Default policy",
+        "Recovery / workout procedures"
+      ],
+      "action": "Document default triggers, workout authority, enforcement steps, recovery waterfalls and escalation.",
+      "riskCategory": "operations"
+    },
+    {
+      "id": "pc_loan_docs",
+      "dimensionId": "legal",
+      "text": "Are executed loan documents and material amendments complete and reconciled?",
+      "help": "Ensure records match servicing systems, balances, rates, covenants and transfer rights.",
+      "weight": 1,
+      "evidence": [
+        "Executed loan agreements",
+        "Loan tape reconciliation"
+      ],
+      "action": "Reconcile executed loan agreements and amendments to the authoritative loan tape and legal rights.",
+      "riskCategory": "legal"
+    }
+  ]
+}

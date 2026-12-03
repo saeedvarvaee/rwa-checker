@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "commodities",
+  "name": "Commodities",
+  "description": "Physical commodities or warehouse-backed claims. Confirm existence, quality, quantity, location, title, custody, insurance, inspection and delivery mechanisms.",
+  "focus": [
+    "title",
+    "custody",
+    "assurance",
+    "redemption"
+  ],
+  "questions": [
+    {
+      "id": "co_existence",
+      "dimensionId": "asset",
+      "text": "Is the commodity physically present and identified at a specific location?",
+      "help": "Use independent inspection, inventory records and unique batch or lot identifiers.",
+      "weight": 1,
+      "evidence": [
+        "Inspection report",
+        "Inventory / lot register"
+      ],
+      "action": "Obtain current independent evidence of physical existence, location and lot identity.",
+      "riskCategory": "asset"
+    },
+    {
+      "id": "co_quantity_quality",
+      "dimensionId": "asset",
+      "text": "Are quantity, grade, quality and measurement methods independently evidenced?",
+      "help": "Use recognized specifications, calibrated measurement and sampling procedures.",
+      "weight": 1,
+      "evidence": [
+        "Assay / quality certificate",
+        "Weighbridge / measurement record"
+      ],
+      "action": "Commission independent quantity and quality verification using documented standards.",
+      "riskCategory": "asset"
+    },
+    {
+      "id": "co_warehouse_receipt",
+      "dimensionId": "legal",
+      "text": "Are warehouse receipts or equivalent title documents authentic, current and enforceable?",
+      "help": "Confirm issuer authority, transferability, duplicate issuance controls and release rights.",
+      "weight": 1,
+      "evidence": [
+        "Warehouse receipt",
+        "Warehouse operator confirmation"
+      ],
+      "action": "Verify receipt authenticity, legal effect, transferability and controls against duplicate claims.",
+      "riskCategory": "legal"
+    },
+    {
+      "id": "co_storage",
+      "dimensionId": "operations",
+      "text": "Are storage conditions, segregation and inventory controls adequate for the commodity?",
+      "help": "Consider spoilage, commingling, access, substitutions and inventory reconciliation.",
+      "weight": 1,
+      "evidence": [
+        "Storage agreement",
+        "Inventory reconciliation"
+      ],
+      "action": "Review storage standards, segregation, access logs, substitutions and inventory controls.",
+      "riskCategory": "operations"
+    },
+    {
+      "id": "co_insurance",
+      "dimensionId": "operations",
+      "text": "Is the commodity adequately insured throughout storage and transit?",
+      "help": "Check insured value, exclusions, location coverage, transit and claims rights.",
+      "weight": 1,
+      "evidence": [
+        "Insurance policy",
+        "Transit coverage"
+      ],
+      "action": "Review insurance coverage for storage and transit, including exclusions and claims rights.",
+      "riskCategory": "operations"
+    },
+    {
+      "id": "co_delivery",
+      "dimensionId": "operations",
+      "text": "Are redemption, withdrawal, delivery standards and logistics operationally feasible?",
+      "help": "Consider minimum lots, location, transport, timing, costs and dispute handling.",
+      "weight": 1,
+      "evidence": [
+        "Delivery terms",
+        "Logistics / redemption procedures"
+      ],
+      "action": "Test physical redemption and delivery requirements, logistics, costs and exception handling.",
+      "riskCategory": "operations"
+    },
+    {
+      "id": "co_price_discovery",
+      "dimensionId": "financial",
+      "text": "Is the pricing source appropriate, current and independently challengeable?",
+      "help": "Document benchmark, timing, discounts, premiums, valuation adjustments and disruption fallback.",
+      "weight": 1,
+      "evidence": [
+        "Pricing policy",
+        "Independent price sources"
+      ],
+      "action": "Adopt a documented pricing policy with benchmark hierarchy, challenge process and fallback sources.",
+      "riskCategory": "financial"
+    }
+  ]
+}

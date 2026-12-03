@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "real-estate",
+  "name": "Real estate",
+  "description": "Land, buildings and property interests. Confirm title, liens, zoning, leases, valuation, property condition and property-level cash flows.",
+  "focus": [
+    "title",
+    "ownership",
+    "encumbrances",
+    "valuation",
+    "servicing"
+  ],
+  "questions": [
+    {
+      "id": "re_zoning",
+      "dimensionId": "legal",
+      "text": "Are zoning, land-use, planning and building permissions documented for the intended use?",
+      "help": "Check permitted use, occupancy, planning approvals and material restrictions.",
+      "weight": 1,
+      "evidence": [
+        "Planning / zoning records",
+        "Building permits"
+      ],
+      "action": "Obtain current zoning, land-use and building-permission records and assess restrictions.",
+      "riskCategory": "legal"
+    },
+    {
+      "id": "re_property_condition",
+      "dimensionId": "asset",
+      "text": "Has the physical condition of the property been independently assessed?",
+      "help": "Consider structural condition, environmental issues, deferred maintenance and capex.",
+      "weight": 1,
+      "evidence": [
+        "Property-condition report",
+        "Environmental assessment"
+      ],
+      "action": "Commission an independent property-condition and, where relevant, environmental assessment.",
+      "riskCategory": "asset"
+    },
+    {
+      "id": "re_leases",
+      "dimensionId": "financial",
+      "text": "Are material leases, occupancy agreements and tenant obligations documented?",
+      "help": "Review rent roll, lease terms, arrears, vacancies, break clauses and concentration.",
+      "weight": 1,
+      "evidence": [
+        "Executed leases",
+        "Reconciled rent roll"
+      ],
+      "action": "Reconcile the rent roll to executed leases and assess tenant concentration, arrears and expiry risk.",
+      "riskCategory": "financial"
+    },
+    {
+      "id": "re_insurance",
+      "dimensionId": "operations",
+      "text": "Is appropriate property insurance in force with clear coverage and claims procedures?",
+      "help": "Confirm insured parties, insured value, exclusions and policy term.",
+      "weight": 1,
+      "evidence": [
+        "Insurance certificate",
+        "Policy schedule"
+      ],
+      "action": "Review insurance adequacy, exclusions, insured parties and claims responsibilities.",
+      "riskCategory": "operations"
+    },
+    {
+      "id": "re_spv",
+      "dimensionId": "legal",
+      "text": "Is the ownership or issuance vehicle structure documented and appropriately governed?",
+      "help": "Assess entity purpose, separateness, insolvency remoteness where relevant and asset transfer steps.",
+      "weight": 1,
+      "evidence": [
+        "SPV constitutional documents",
+        "Legal and tax analysis"
+      ],
+      "action": "Obtain legal and tax review of the proposed SPV, asset transfer and separateness arrangements.",
+      "riskCategory": "legal"
+    }
+  ]
+}

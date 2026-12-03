@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "bonds",
+  "name": "Bonds",
+  "description": "Debt securities and bond-like instruments. Confirm issuer authority, issuance terms, holder rights, registrar, settlement, transfer restrictions and payment obligations.",
+  "focus": [
+    "classification",
+    "transfer",
+    "cashflows",
+    "redemption"
+  ],
+  "questions": [
+    {
+      "id": "bd_issuer",
+      "dimensionId": "asset",
+      "text": "Is the issuer identity, authority and capacity to issue the instrument evidenced?",
+      "help": "Review corporate authority, approvals and any issuance limits.",
+      "weight": 1,
+      "evidence": [
+        "Issuer registry extract",
+        "Board / shareholder approvals"
+      ],
+      "action": "Verify issuer identity, corporate authority, approvals and capacity to issue the instrument.",
+      "riskCategory": "asset"
+    },
+    {
+      "id": "bd_issuance_terms",
+      "dimensionId": "legal",
+      "text": "Are final issuance documents and instrument terms complete and internally consistent?",
+      "help": "Check principal, ranking, covenants, events of default and governing law.",
+      "weight": 1,
+      "evidence": [
+        "Final terms",
+        "Offering / trust deed"
+      ],
+      "action": "Reconcile final issuance documents, terms, covenants, ranking and governing law.",
+      "riskCategory": "legal"
+    },
+    {
+      "id": "bd_coupon",
+      "dimensionId": "financial",
+      "text": "Are coupon, interest accrual, payment dates and calculation conventions unambiguous?",
+      "help": "Address day-count, calendars, withholding and payment mechanics.",
+      "weight": 1,
+      "evidence": [
+        "Coupon schedule",
+        "Calculation specification"
+      ],
+      "action": "Specify and independently test coupon calculations, calendars, deductions and payment mechanics.",
+      "riskCategory": "financial"
+    },
+    {
+      "id": "bd_maturity",
+      "dimensionId": "financial",
+      "text": "Are maturity, amortization, call and put provisions clearly specified?",
+      "help": "Model scheduled and contingent principal payments and notice periods.",
+      "weight": 1,
+      "evidence": [
+        "Repayment schedule",
+        "Bond terms"
+      ],
+      "action": "Document and model maturity, amortization, call, put and early-redemption provisions.",
+      "riskCategory": "financial"
+    },
+    {
+      "id": "bd_registrar",
+      "dimensionId": "operations",
+      "text": "Is there an accountable registrar or authoritative holder-record process?",
+      "help": "Define record date, reconciliation, corrections and disputes.",
+      "weight": 1,
+      "evidence": [
+        "Registrar agreement",
+        "Register procedures"
+      ],
+      "action": "Define the authoritative holder register, registrar responsibilities and reconciliation controls.",
+      "riskCategory": "operations"
+    },
+    {
+      "id": "bd_corporate_actions",
+      "dimensionId": "operations",
+      "text": "Are coupon, redemption, default and other corporate actions operationally supported?",
+      "help": "Define event notices, entitlement calculations and exception handling.",
+      "weight": 1,
+      "evidence": [
+        "Corporate-action procedures",
+        "Operational test evidence"
+      ],
+      "action": "Test corporate-action workflows, notices, entitlement calculations and exception handling.",
+      "riskCategory": "operations"
+    }
+  ]
+}
