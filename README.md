@@ -86,6 +86,20 @@ npm run verify
 
 The repository checks JavaScript syntax, all assessment JSON files, the assessment schema, local HTML paths and selected unsafe DOM/code patterns. Automated tests cover assessment data, weighting, boundaries, critical flags, unknown/missing/invalid answers, evidence metadata, report generation/import/export and storage failure handling.
 
+### Automated browser tests
+
+GitHub Actions also runs a Chromium end-to-end suite with Playwright before deployment. It verifies application startup and assessment-data loading, all four asset profiles, a complete all-Yes assessment and its calculated score, report-export availability, a narrow mobile viewport, and the absence of uncaught browser/runtime or console errors. A failed browser test blocks the Pages deployment.
+
+To run the browser suite locally:
+
+```bash
+npm install --no-save --no-package-lock playwright
+npx playwright install chromium
+npm run test:browser
+```
+
+The browser suite uses a temporary local HTTP server and does not add a runtime dependency to the application. The Playwright package is installed by CI for testing only.
+
 ## GitHub Pages deployment
 
 1. Push the repository to GitHub on the `main` branch.
@@ -95,7 +109,9 @@ The repository checks JavaScript syntax, all assessment JSON files, the assessme
 
 The deployment workflow runs repository validation and tests, then publishes the static repository. No secret, API key, backend or paid service is required. Relative paths are used for application assets and JSON definitions so the site can work under a GitHub Pages project subpath.
 
-There is no live demo URL claimed in this repository; deployment must be performed and independently checked by the repository owner.
+**Live demo:** <https://saeedvarvaee.github.io/rwa-checker/>
+
+The live URL is the GitHub Pages project site. A successful deployment workflow confirms that GitHub Pages accepted the deployment artifact; the browser E2E suite runs before deployment. Availability of the public URL should still be checked after each release.
 
 ## Repository map
 
