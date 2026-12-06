@@ -142,3 +142,36 @@ Verified:
 - Production-readiness, legal compliance or methodology-validation claim: **not made**.
 
 The repository is suitable for continued public review as an **open-source preliminary self-assessment**, subject to the limitations above. It should not be represented as a certified institutional assessment, legal/regulatory control, investment assessment or independently verified due-diligence platform.
+
+## 8. Follow-up quality and release controls — 6 December 2026
+
+This section records changes made after the original 3 December audit. It does not retroactively change the scope or evidence available to that audit.
+
+### Automated browser testing added to CI
+
+The quality job now runs the following sequence on pushes, pull requests and manual workflow dispatches:
+
+1. `npm run verify` — repository validation and deterministic Node.js unit tests.
+2. Install Playwright as a CI-only test tool.
+3. Install Chromium and its operating-system dependencies.
+4. Run `npm run test:browser` using `scripts/browser-test.js`.
+
+The browser suite starts the static application through a local HTTP server and checks application startup, successful assessment JSON loading, rendering of all four asset profiles, a complete all-Yes real-estate assessment with an expected score of 100, report-export availability, a 360px viewport, and browser console/uncaught runtime errors. The Pages deployment job depends on the complete quality job, so a failed browser test prevents deployment.
+
+The browser suite is intentionally separate from `npm test`; the core application and ordinary Node.js test suite do not acquire a runtime dependency on Playwright. CI installs Playwright only for the browser-test step. The browser suite does not claim to cover every browser, assistive technology, native print dialog, or every import-file-picker interaction.
+
+### Live deployment documentation corrected
+
+The README now identifies the project Pages URL:
+
+`https://saeedvarvaee.github.io/rwa-checker/`
+
+It also distinguishes successful artifact deployment from a guarantee of uninterrupted public availability.
+
+### MIT license text corrected
+
+The root `LICENSE` file now contains the complete standard MIT license grant, conditions and warranty/liability disclaimer, including the final liability limitation paragraph that was missing from the earlier file. GitHub's displayed repository license metadata is computed by GitHub and is not directly writable through the repository file-contents API. The metadata must be rechecked after GitHub refreshes its license detection.
+
+### Verification status
+
+The changes above are committed to the default branch. A successful commit is not evidence that the newly modified workflow has passed. The latest GitHub Actions run must complete successfully before describing the browser suite or deployment gate as CI-verified.
