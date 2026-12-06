@@ -1,4 +1,3 @@
-
 name: RWA Checker - Quality and Deployment
 
 on:
@@ -22,7 +21,7 @@ concurrency:
 jobs:
 
   quality:
-    name: Validate and Test
+    name: Validate, Unit Test and Browser E2E
     runs-on: ubuntu-latest
 
     steps:
@@ -43,8 +42,17 @@ jobs:
           node --version
           npm --version
 
-      - name: Validate Repository and Run All Tests
+      - name: Validate Repository and Run Unit Tests
         run: npm run verify
+
+      - name: Install Playwright for CI
+        run: npm install --no-save --no-package-lock playwright
+
+      - name: Install Chromium and System Dependencies
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Browser End-to-End Tests
+        run: npm run test:browser
 
 
   deploy:
